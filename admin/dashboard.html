@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Dashboard - MCC Canteen</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+  <link href="../img/icon.png" rel="icon">
+  <link href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+  <link href="../assets/vendor/quill/quill.snow.css" rel="stylesheet">
+  <link href="../assets/vendor/quill/quill.bubble.css" rel="stylesheet">
+  <link href="../assets/vendor/remixicon/remixicon.css" rel="stylesheet">
+  <link href="../assets/vendor/simple-datatables/style.css" rel="stylesheet">
+  <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <header id="header" class="header fixed-top d-flex align-items-center">
+
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="#" class="logo d-flex align-items-center">
+        <img style="height: 100px;" src="../img/icon.png" alt="">
+        <span class="d-none d-lg-block">CC Canteen</span>
+      </a>
+      <i class="bi bi-list toggle-sidebar-btn"></i>
+    </div>
+
+    <nav class="header-nav ms-auto">
+      <ul class="d-flex align-items-center">
+
+        <li class="nav-item dropdown pe-3">
+
+          <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+            <img id="profile" src="../img/default_profile_picture.jpg" alt="Profile" class="rounded-circle" style="width: 37px; height: 50px;">
+            <span class="d-none d-md-block dropdown-toggle ps-2" id="fullname"></span>
+          </a>
+
+          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+            <li class="dropdown-header">
+              <h6 id="fullname2"></h6>
+              <span id="role"></span>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+
+            <li>
+              <a class="dropdown-item d-flex align-items-center" style="cursor: pointer;" onclick="signout()">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Sign Out</span>
+              </a>
+            </li>
+
+          </ul>
+        </li>
+
+      </ul>
+    </nav>
+
+  </header>
+
+  <aside id="sidebar" class="sidebar">
+
+    <ul class="sidebar-nav" id="sidebar-nav">
+
+      <li class="nav-item">
+        <a class="nav-link " href="#">
+          <i class="bi bi-grid"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+
+      <li class="nav-heading">Pages</li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="product.html">
+          <i class="bx bx-food-menu"></i>
+          <span>Manage Product</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="order.html">
+          <i class="bi bi-journal-richtext"></i>
+          <span>Manage Orders</span>
+        </a>
+      </li>
+    </ul>
+
+  </aside>
+
+  <main id="main" class="main">
+
+    <div class="pagetitle">
+      <h1>Dashboard</h1>
+      <nav>
+        <ol class="breadcrumb">
+        </ol>
+      </nav>
+    </div>
+    
+    <section class="section dashboard">
+      <div class="row">
+
+        <div class="col-lg-12">
+            
+            <div class="col-12">
+              <div class="card top-selling overflow-auto">
+
+                <div class="filter">
+                  <a class="icon" href="#" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></a>
+                  <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                    <li class="dropdown-header text-start">
+                      <h6>Filter</h6>
+                    </li>
+
+                    <li><a class="dropdown-item" href="#">Today</a></li>
+                    <li><a class="dropdown-item" href="#">This Month</a></li>
+                    <li><a class="dropdown-item" href="#">This Year</a></li>
+                  </ul>
+                </div>
+
+                <div class="card-body pb-0">
+                  <h5 class="card-title">Top Selling <span>| Today</span></h5>
+
+                  <table class="table table-borderless">
+                    <thead>
+                      <tr>
+                        <th scope="col">Preview</th>
+                        <th scope="col">Product</th>
+                        <th scope="col">Price</th>
+                        <th scope="col">Sold</th>
+                        <th scope="col">Revenue</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row"><a href="#"><img class="skeleton" src="https://firebasestorage.googleapis.com/v0/b/canteen-ordering-5490e.appspot.com/o/products%2F4?alt=media&token=1a400b48-3934-47ce-92a8-7cc4a160c18d" alt=""></a></th>
+                        <td><a href="#" class="text-primary fw-bold">French Fries</a></td>
+                        <td>₱25.00</td>
+                        <td class="fw-bold">124</td>
+                        <td>₱5,828.00</td>
+                      </tr>
+                      <tr>
+                        <th scope="row"><a href="#"><img class="skeleton" src="https://firebasestorage.googleapis.com/v0/b/canteen-ordering-5490e.appspot.com/o/products%2F9?alt=media&token=236df975-8ca1-4e5b-882c-bf0e3fa9fa27" alt=""></a></th>
+                        <td><a href="#" class="text-primary fw-bold">Tapsilog</a></td>
+                        <td>₱60.00</td>
+                        <td class="fw-bold">98</td>
+                        <td>₱5,880.00</td>
+                      </tr>
+                      <tr>
+                        <th scope="row"><a href="#"><img class="skeleton" src="https://firebasestorage.googleapis.com/v0/b/canteen-ordering-5490e.appspot.com/o/products%2F19?alt=media&token=f891916f-4ec2-4e49-88b2-acf5ec8b4487" alt=""></a></th>
+                        <td><a href="#" class="text-primary fw-bold">Tuna Sandwich</a></td>
+                        <td>₱25.00</td>
+                        <td class="fw-bold">74</td>
+                        <td>₱1,850.00</td>
+                      </tr>
+                      <tr>
+                        <th scope="row"><a href="#"><img class="skeleton" src="https://firebasestorage.googleapis.com/v0/b/canteen-ordering-5490e.appspot.com/o/products%2F21?alt=media&token=ee8eac28-7565-456f-a7f1-4e0fc668ee20" alt=""></a></th>
+                        <td><a href="#" class="text-primary fw-bold">Pancit Bihon</a></td>
+                        <td>₱35.00</td>
+                        <td class="fw-bold">63</td>
+                        <td>₱2,205.00</td>
+                      </tr>
+                      <tr>
+                        <th scope="row"><a href="#"><img class="skeleton" src="https://firebasestorage.googleapis.com/v0/b/canteen-ordering-5490e.appspot.com/o/products%2F15?alt=media&token=f41d7b51-0607-4bdc-a160-b32efe21a66d" alt=""></a></th>
+                        <td><a href="#" class="text-primary fw-bold">Adobo</a></td>
+                        <td>₱50.00</td>
+                        <td class="fw-bold">41</td>
+                        <td>₱2,050.00</td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+          <div class="col-12">
+            <div class="card">
+
+              <div class="filter">
+                <a class="icon" href="#" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></a>
+                <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                  <li class="dropdown-header text-start">
+                    <h6>Filter</h6>
+                  </li>
+
+                  <li><a class="dropdown-item" href="#">Today</a></li>
+                  <li><a class="dropdown-item" href="#">This Month</a></li>
+                  <li><a class="dropdown-item" href="#">This Year</a></li>
+                </ul>
+              </div>
+
+              <div class="card-body">
+                <h5 class="card-title">Reports <span>| Today</span></h5>
+                <div id="reportsChart"></div>
+
+                <script>
+                  document.addEventListener("DOMContentLoaded", () => {
+                    new ApexCharts(document.querySelector("#reportsChart"), {
+                      series: [{
+                        name: 'Sales',
+                        data: [31, 40, 28, 51, 62, 70, 80, 110],
+                      }, {
+                        name: 'Active Users',
+                        data: [20, 16, 45, 30, 44, 52, 41, 80]
+                      }, {
+                        name: 'Customers',
+                        data: [30, 35, 50, 80, 50, 70, 85, 100]
+                      }],
+                      chart: {
+                        height: 350,
+                        type: 'area',
+                        toolbar: {
+                          show: false
+                        },
+                      },
+                      markers: {
+                        size: 4
+                      },
+                      colors: ['#4154f1', '#2eca6a', '#ff771d'],
+                      fill: {
+                        type: "gradient",
+                        gradient: {
+                          shadeIntensity: 1,
+                          opacityFrom: 0.3,
+                          opacityTo: 0.4,
+                          stops: [0, 90, 100]
+                        }
+                      },
+                      dataLabels: {
+                        enabled: false
+                      },
+                      stroke: {
+                        curve: 'smooth',
+                        width: 2
+                      },
+                      xaxis: {
+                        type: 'datetime',
+                        categories: ["2024-01-10T00:00:00.000Z", "2024-01-11T00:00:00.000Z", "2024-01-12T00:00:00.000Z", "2024-01-13T00:00:00.000Z", "2024-01-14T00:00:00.000Z", "2024-01-15T00:00:00.000Z", "2024-01-16T00:00:00.000Z", "2024-01-17T00:00:00.000Z"]
+                      },
+                      tooltip: {
+                        x: {
+                          format: 'dd/MM/yy HH:mm'
+                        },
+                      }
+                    }).render();
+                  });
+                </script>
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+  </main>
+
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <script src="../assets/vendor/apexcharts/apexcharts.min.js"></script>
+  <script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/vendor/chart.js/chart.umd.js"></script>
+  <script src="../assets/vendor/echarts/echarts.min.js"></script>
+  <script src="../assets/vendor/quill/quill.min.js"></script>
+  <script src="../assets/vendor/simple-datatables/simple-datatables.js"></script>
+  <script src="../assets/vendor/tinymce/tinymce.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-database.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-storage.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

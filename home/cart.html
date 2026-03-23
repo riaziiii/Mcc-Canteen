@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Cart - MCC Canteen</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+  <link href="../img/icon.png" rel="icon">
+  <link href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+  <link href="../assets/vendor/quill/quill.snow.css" rel="stylesheet">
+  <link href="../assets/vendor/quill/quill.bubble.css" rel="stylesheet">
+  <link href="../assets/vendor/remixicon/remixicon.css" rel="stylesheet">
+  <link href="../assets/vendor/simple-datatables/style.css" rel="stylesheet">
+  <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+  <header id="header" class="header fixed-top d-flex align-items-center">
+
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="#" class="logo d-flex align-items-center">
+        <img style="height: 100px;" src="../img/icon.png" alt="">
+        <span class="d-none d-lg-block">CC Canteen</span>
+      </a>
+      <i class="bi bi-list toggle-sidebar-btn"></i>
+    </div>
+
+    <nav class="header-nav ms-auto">
+      <ul class="d-flex align-items-center">
+
+        <li class="nav-item dropdown"></li>
+
+        <a class="nav-link nav-icon" href="#">
+          <i class="bi bi-cart"></i>
+          <span class="badge bg-primary badge-number" id="cartn"></span>
+        </a>
+
+        <li class="nav-item dropdown pe-3">
+
+          <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+            <img id="profile" src="../img/default_profile_picture.jpg" alt="Profile" class="rounded-circle" style="width: 37px; height: 50px;">
+            <span class="d-none d-md-block dropdown-toggle ps-2" id="fullname"></span>
+          </a>
+
+          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+            <li class="dropdown-header">
+              <h6 id="fullname2"></h6>
+              <span id="role"></span>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+
+            <li>
+              <a class="dropdown-item d-flex align-items-center" href="users-profile.html">
+                <i class="bi bi-person"></i>
+                <span>My Profile</span>
+              </a>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+
+            <li>
+              <a class="dropdown-item d-flex align-items-center" href="users-profile.html">
+                <i class="bi bi-gear"></i>
+                <span>Account Settings</span>
+              </a>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+
+            <li>
+              <a class="dropdown-item d-flex align-items-center" style="cursor: pointer;" onclick="signout()">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Sign Out</span>
+              </a>
+            </li>
+
+          </ul>
+        </li>
+
+      </ul>
+    </nav>
+
+  </header>
+
+  <aside id="sidebar" class="sidebar">
+
+    <ul class="sidebar-nav" id="sidebar-nav">
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="home.html">
+          <i class="bi bi-grid"></i>
+          <span>Home</span>
+        </a>
+      </li>
+
+      <li class="nav-heading">Pages</li>
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="menu.html">
+          <i class="bx bx-food-menu"></i>
+          <span>Menu</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="order.html">
+          <i class="ri-draft-line"></i>
+          <span>My Order</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="users-profile.html">
+          <i class="bi bi-person"></i>
+          <span>Profile</span>
+        </a>
+      </li>
+
+    </ul>
+
+  </aside>
+
+  <main id="main" class="main">
+    <div id="alert-container"></div>
+
+      <div class="pagetitle">
+        <h1>Cart</h1>
+        <nav>
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="home.html">Home</a></li>
+            <li class="breadcrumb-item active">Cart</li>
+          </ol>
+        </nav>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-left: 20px;">MCC Canteen Cart <span id="cn2">(<span id="cartn2"></span>)</span></div>
+        <div class="zze card-body overflow-auto" style="max-height: 340px;">
+
+          <div class="cart-items align-items-center justify-content-between">
+          </div>
+          
+          <div class="you">
+            <h8>You may also like</h8>
+            <div class="product container justify-content-between">
+              <div class="row ">
+              </div>
+            </div>
+            <div class="modal fade" id="ProductModal" tabindex="-1"></div>
+          </div>
+
+        </div>
+        <div class="card-footer d-flex justify-content-between align-items-center">
+          <div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" value="" id="selectAll">
+              <label class="form-check-label" for="selectAll">
+                Select All
+              </label>
+            </div>
+          </div>
+        
+          <div>
+            ₱<span id="totalAmount">0.00</span>
+            <button class="btn btn-primary" id="checkoutBtn" data-bs-toggle="modal" data-bs-target="#OrderReview">Order Review<span id="rn"></span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal fade" id="OrderReview" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+          <div class="modal-content">
+            <div class="modal-header text-center">
+              <h5 class="modal-title w-100">Order Review</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <div class="scrollable">
+                <h5>Items:</h5>
+                <ul id="selectedItemsList" class="list-group"></ul>
+              <hr>
+              <div class="d-flex justify-content-between align-items-center">
+                <span><strong>Total:</strong></span>
+                <span id="orderTotalAmount">₱0.00</span>
+              </div>
+              </div>
+              <div class="mt-3">
+                <label for="orderTime" class="form-label">Order Time:</label>
+                <input type="time" class="form-control" id="orderTime" step="300" style="appearance: textfield;">
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              <button type="button" class="btn btn-primary">Order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+  </main>
+
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <script src="../assets/vendor/apexcharts/apexcharts.min.js"></script>
+  <script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/vendor/chart.js/chart.umd.js"></script>
+  <script src="../assets/vendor/echarts/echarts.min.js"></script>
+  <script src="../assets/vendor/quill/quill.min.js"></script>
+  <script src="../assets/vendor/simple-datatables/simple-datatables.js"></script>
+  <script src="../assets/vendor/tinymce/tinymce.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-database.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-storage.js"></script>
+  <script src="../assets/js/home.js"></script>
+  <script src="../assets/js/product.js"></script>
+  <script src="../assets/js/cart.js"></script>
+</body>
+</html>

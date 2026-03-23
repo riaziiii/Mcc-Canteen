@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Registration - MCC Canteen</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+  <link href="img/icon.png" rel="icon">
+  <link href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+  <link href="assets/vendor/quill/quill.snow.css" rel="stylesheet">
+  <link href="assets/vendor/quill/quill.bubble.css" rel="stylesheet">
+  <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet">
+  <link href="assets/vendor/simple-datatables/style.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+  <main>
+    <div id="alert-container"></div>
+    <div class="container">
+      <section class="section register min-vh-100 d-flex flex-column align-items-center justify-content-center py-4">
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-lg-4 col-md-6 d-flex flex-column align-items-center justify-content-center">
+
+              <div class="d-flex justify-content-center py-4">
+                <a class="logo d-flex align-items-center w-auto">
+                  <img src="img/icon.png" alt="">
+                  <span class="d-none d-lg-block">CC Canteen</span>
+                </a>
+              </div>
+              <div class="card mb-3">
+                <div class="card-body">
+                  <div class="pt-4 pb-2">
+                    <h5 class="card-title text-center pb-0 fs-4">Create an Account</h5>
+                    <p class="text-center small">Enter your personal details to create account</p>
+                  </div>
+                  <form class="row g-3 needs-validation" novalidate onsubmit="register(event)">
+
+                    <div class="col-12">
+                      <label for="role" class="form-label">Role</label>
+                      <select id="role" onchange="selectrole()" class="form-select" required>
+                        <option value="" selected disabled>Select Role</option>
+                        <option value="Student">Student</option>
+                        <option value="Teacher">Teacher</option>
+                      </select>
+                      <div class="invalid-feedback">Please, select your role!</div>
+                    </div>
+
+                    <div id="student1" class="col-12">
+                      <label for="StudentID" class="form-label">Student ID</label>
+                      <input type="text" name="StudentID" class="form-control" id="StudID" required>
+                      <div class="invalid-feedback">Please, enter your Student ID!</div>
+                    </div>
+
+                    <div id="student2" class="col-12">
+                      <label for="yearsection" class="form-label">Year And Section</label>
+                      <input type="text" name="yearsection" class="form-control" id="ys" required>
+                      <div class="invalid-feedback">Please, enter your Year and Section name!</div>
+                    </div>
+
+                    <div class="col-12">
+                      <label for="FirstName" class="form-label">First Name</label>
+                      <input type="text" name="firstname" class="form-control" id="fname" required>
+                      <div class="invalid-feedback">Please, enter your first name!</div>
+                    </div>
+
+                      <div class="col-12">
+                        <label for="LastName" class="form-label">Last Name</label>
+                        <input type="text" name="lastname" class="form-control" id="lname" required>
+                        <div class="invalid-feedback">Please, enter your last name!</div>
+                      </div>
+
+                    <div class="col-12">
+                      <label for="yourEmail" class="form-label">Email</label>
+                      <input type="email" name="email" class="form-control" id="email" required>
+                      <div class="invalid-feedback">Please enter a valid Email adddress!</div>
+                    </div>
+
+                    <div class="col-12">
+                      <label for="yourPassword" class="form-label">Password</label>
+                      <input type="password" name="password" class="form-control" id="password" required>
+                      <div class="invalid-feedback">Please enter your password!</div>
+                    </div>
+
+                    <div class="col-12">
+                      <div class="form-check">
+                        <input class="form-check-input" name="terms" type="checkbox" value="agree" id="accept" required>
+                        <label class="form-check-label" for="acceptTerms">I agree and accept the <a href="#">terms and conditions</a></label>
+                        <div class="invalid-feedback">You must agree before submitting.</div>
+                      </div>
+                    </div>
+
+                    <div class="col-12">
+                      <button class="btn btn-primary w-100" type="submit">Create Account</button>
+                    </div>
+
+                    <div class="col-12">
+                      <p class="small mb-0">Already have an account? <a href="index.html">Log in</a></p>
+                    </div>
+                  </form>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <script src="assets/vendor/apexcharts/apexcharts.min.js"></script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/chart.js/chart.umd.js"></script>
+  <script src="assets/vendor/echarts/echarts.min.js"></script>
+  <script src="assets/vendor/quill/quill.min.js"></script>
+  <script src="assets/vendor/simple-datatables/simple-datatables.js"></script>
+  <script src="assets/vendor/tinymce/tinymce.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-database.js"></script>
+  <script type="module" src="assets/js/login.js" defer></script>
+</body>
+</html>
